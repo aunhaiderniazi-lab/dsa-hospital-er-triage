@@ -1,65 +1,37 @@
 # Smart Hospital ER Triage System (C++ DSA)
 
-A console-based **Emergency Room Triage & Patient Queue System** built in C++11, combining four core data structures to manage patient intake, urgency prioritization, ward bed allocation, and instant action rollback.
+A console program in C++11 that manages an emergency room: patient intake, severity-based priority, ward beds, undo, and patient lookup.
 
-**Author:** Aun Haider Niazi  
-**Program:** Bachelor of Engineering Technology (Information) — Foundation University (FUSST)
-
----
+**Author:** Aun Haider Niazi
+**Program:** BS Information Engineering Technology, Foundation University Islamabad (FUSST)
 
 ## Features
 
-- **Priority Triage Queue:** Automatically orders waiting patients from severity `10` (Critical) down to `1` (Minor), using arrival order as a FIFO tie-breaker.
-- **Live ER Dashboard:** Displays occupied ward beds, the sorted waiting queue, and estimated wait times (`10 mins` per position ahead).
-- **Dynamic Urgency Escalation:** Updates a waiting patient's severity in real time if their condition worsens.
-- **Ward Bed Management:** Admits highest-priority patients up to the 5-bed ward limit and frees beds upon discharge.
-- **1-Click Undo (`O(1)`):** Reverts the most recent registration, admission, discharge, or severity escalation.
-- **Instant Patient Lookup (`O(1)`):** Retrieves any patient's condition, severity, and current status by ID.
-- **Session Persistence:** Exports the complete patient log to `er_records.txt` upon exit.
+- Waiting patients ordered by severity (10 = critical, 1 = minor), with arrival order as the tie-breaker
+- Severity can be raised later if a patient's condition worsens
+- Admit the highest-priority patient into a 5-bed ward, and free the bed on discharge
+- Undo the last registration, admission, discharge or escalation
+- Look up a patient by ID
+- Save the patient log to `er_records.txt` on exit
 
----
+## Data structures
 
-## Data Structures Used
-
-| Data Structure | Role in System | Time Complexity |
+| Structure | Used for | Time complexity |
 | :--- | :--- | :--- |
-| **Max-Heap (`priority_queue`)** | Orders waiting patients by severity with FIFO tie-breaking and lazy deletion | `O(log n)` insert / extract |
-| **Doubly Linked List (`WardNode`)** | Tracks active ward beds with bidirectional links (`prev` / `next`) | `O(1)` insert / delete at node |
-| **Stack (`undoStack`)** | Stores state snapshots for reverting recent operations | `O(1)` push / pop |
-| **Hash Map (`unordered_map`)** | Maps Patient IDs to full records for instant lookup and stale-entry checks | `O(1)` average lookup |
+| Max-heap (`priority_queue`) | Waiting patients by severity | O(log n) insert and extract |
+| Doubly linked list (`WardNode`) | Active ward beds | O(1) insert and delete at a node |
+| Stack (`undoStack`) | Undo history | O(1) push and pop |
+| Hash map (`unordered_map`) | Patient lookup by ID | O(1) average lookup |
 
----
-
-## Build & Run
+## Build and run
 
 ```bash
 g++ -std=c++11 -Wall -Wextra er_triage.cpp -o er_triage
 ./er_triage
 ```
 
-*(On Windows PowerShell or Command Prompt, run `er_triage.exe` after compiling.)*
+On Windows, run `er_triage.exe` after compiling.
 
----
+## Author
 
-## Sample Walkthrough
-
-```text
-Smart Hospital ER Triage System - by Aun Haider Niazi
-
-==================== ER LIVE DASHBOARD ====================
-Ward Beds Occupied: 0/5
-Admitted Patients: None
-
-Waiting Triage Queue:
-ID    Name            Condition         Severity  Est. Wait
-------------------------------------------------------------
-102   Sara_Khan       Chest_Pain        9/10      0 mins
-101   Ali_Raza        Fractured_Arm     5/10      10 mins
-103   Bilal_Ahmed     Mild_Fever        2/10      20 mins
-===========================================================
-1. Register Patient   2. Admit Highest-Priority   3. Escalate Severity
-4. Discharge Patient  5. Search Patient           6. Undo Last Action
-7. Exit & Save
-Choice: 2
-ADMITTED #102 Sara_Khan [Chest_Pain, Sev 9] to Ward Bed.
-```
+Aun Haider Niazi, BS Information Engineering Technology, Foundation University Islamabad (FUSST)
